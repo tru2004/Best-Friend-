@@ -500,3 +500,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if(typeof setupTimelineProgress === "function") setupTimelineProgress();
   setupGameRouting();
 });
+
+window.addEventListener("load", () => {
+  if (window.location.hash === "#vault") {
+    const vault = document.getElementById("vault");
+    if (vault) {
+      vault.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  }
+});

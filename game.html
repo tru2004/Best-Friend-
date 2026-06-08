@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Vault Authentication Challenge">
+  <title>Vault Authentication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  
+  <style>
+    /* =========================================
+       MOBILE OPTIMIZATION (FORCED HORIZONTAL)
+       ========================================= */
+    @media (max-width: 760px) {
+      .game-shell {
+        padding: 0.5rem;
+        align-items: flex-start;
+      }
+      
+      .game-panel {
+        padding: 1.25rem 0.75rem 2rem;
+        min-height: calc(100svh - 1rem);
+        border-radius: calc(var(--radius) * 1.5);
+      }
+
+      .game-heading {
+        margin-top: 3.5rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .game-heading h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+
+      .game-status {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: var(--radius);
+      }
+
+      .game-back {
+        top: 1rem;
+        left: 1rem;
+        width: 2.6rem;
+        height: 2.6rem;
+      }
+
+      /* --- GAME 1: Identity (Forced Horizontal Grid) --- */
+      .shreya-board {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important; /* Forces 3 columns side-by-side */
+        gap: 0.5rem;
+      }
+      .identity-card {
+        min-height: 4rem;
+        font-size: 0.9rem; /* Smaller text to fit side-by-side */
+        padding: 0.2rem;
+      }
+
+      /* --- GAME 2: Sequence (Forced 2x2 Horizontal Grid) --- */
+      .sequence-board {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem;
+        max-width: 220px;
+        margin: 0 auto;
+      }
+      .seq-node {
+        width: 5.5rem;
+        height: 5.5rem;
+        margin: 0 auto;
+      }
+
+      /* --- GAME 3: Timing --- */
+      .timing-track {
+        height: 4rem; 
+      }
+      .timing-game .key-button {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      /* --- GAME 4: Focus --- */
+      .focus-arena {
+        height: 55vh;
+        max-height: 400px;
+      }
+      .focus-target {
+        width: 3.5rem; 
+        height: 3.5rem;
+      }
+
+      /* --- GAME 5: Logic (Forced Horizontal Row) --- */
+      .logic-board {
+        display: flex !important;
+        flex-direction: row !important; /* Forces them to stay side-by-side */
+        flex-wrap: nowrap !important; /* Prevents wrapping to the next line */
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .dial-group {
+        flex: 1; /* Makes all 3 dials take equal horizontal space */
+        min-width: 0 !important; /* Allows them to shrink */
+        padding: 0.8rem 0.2rem;
+      }
+      .dial-val {
+        font-size: 1.8rem; /* Scaled down to fit horizontally */
+      }
+      .dial-btn {
+        font-size: 1.2rem;
+      }
+      .dial-hint {
+        font-size: 0.7rem;
+        letter-spacing: -0.5px;
+      }
+      .logic-verify {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      /* --- SUCCESS STATE --- */
+      .success-state {
+        width: calc(100vw - 1.5rem);
+        padding: 2rem 1rem;
+      }
+      .success-state h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body class="game-page" data-game-page>
+  <div class="ambient" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+    <span class="glow glow-three"></span>
+  </div>
+
+  <main class="game-shell">
+    <section class="game-panel glass-card">
+      <div class="game-heading">
+        <a class="game-back" href="index.html#vault" aria-label="Return to the vault"></a>
+        <p class="eyebrow" id="game-eyebrow">Vault Challenge</p>
+        <h1 id="game-title">Authentication</h1>
+        <p id="game-desc">Initializing security protocols...</p>
+      </div>
+
+      <div class="game-status" aria-live="polite">
+        <span id="game-attempts">Awaiting input</span>
+        <span id="game-message">System ready.</span>
+      </div>
+
+      <div id="game-stage" class="game-stage"></div>
+
+      <div class="success-state glass-card" data-success-state aria-hidden="true">
+        <div class="success-ring" aria-hidden="true"></div>
+        <p class="eyebrow">Authentication Complete</p>
+        <h2>Vault Access Granted</h2>
+        <p>The entry has been unlocked. Returning to the vault.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js?version=update1"></script>
+</body>
+</html>

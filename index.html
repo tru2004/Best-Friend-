@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium Happy Best Friend Day website dedicated to Shreya.">
+  <title>Happy Best Friend Day, Shreya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ivory: #fffdf8;
+      --pearl: #f8f5ef;
+      --champagne: #e8d8b8;
+      --champagne-deep: #b89b63;
+      --blush: #f4e7e5;
+      --rose: #d8b8ad;
+      --ink: #2b2926;
+      --muted: #756f66;
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --line: rgba(184, 155, 99, 0.28);
+      --shadow: 0 26px 80px rgba(82, 67, 45, 0.16);
+      --soft-shadow: 0 16px 48px rgba(82, 67, 45, 0.12);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(244, 231, 229, 0.9), transparent 34rem),
+        radial-gradient(circle at 84% 26%, rgba(232, 216, 184, 0.55), transparent 30rem),
+        linear-gradient(135deg, var(--ivory), var(--pearl) 48%, #fffaf4);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.68) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.68) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 75%);
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--ink); background: rgba(232, 216, 184, 0.72); }
+
+    .ambient { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .glow {
+      position: absolute; width: 38rem; aspect-ratio: 1; border-radius: 999px;
+      filter: blur(28px); opacity: 0.42; animation: glowDrift 18s ease-in-out infinite alternate;
+    }
+    .glow-one { left: -10rem; top: 3rem; background: radial-gradient(circle, rgba(244, 231, 229, 0.88), transparent 66%); }
+    .glow-two { right: -14rem; top: 14rem; background: radial-gradient(circle, rgba(232, 216, 184, 0.8), transparent 66%); animation-delay: -6s; }
+    .glow-three { left: 36%; bottom: -18rem; background: radial-gradient(circle, rgba(255, 255, 255, 0.98), transparent 64%); animation-delay: -11s; }
+
+    /* --- RISING SIDE FOLIAGE --- */
+    .side-foliage { position: fixed; top: 0; bottom: 0; width: 18vw; min-width: 120px; z-index: -1; pointer-events: none; overflow: hidden; }
+    .left-foliage { left: 0; }
+    .right-foliage { right: 0; }
+
+    .rising-element {
+      position: absolute; bottom: -10vh; width: var(--s); height: var(--s); left: var(--x); opacity: 0;
+      animation: floatUp var(--d) linear infinite; animation-delay: var(--delay); will-change: transform, opacity;
+    }
+    .rising-leaf { background: linear-gradient(135deg, rgba(184, 155, 99, 0.4), rgba(232, 216, 184, 0.15)); border-radius: 2px 85% 2px 85%; border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(2px); }
+    .rising-flower { background: radial-gradient(circle at 35% 35%, #fff, rgba(244, 231, 229, 0.8)); border-radius: 40% 60% 60% 40% / 50% 50% 50% 50%; box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4); border: 1px solid rgba(255, 255, 255, 0.6); }
+
+    @keyframes floatUp { 0% { transform: translateY(0) translateX(0) rotate(var(--r)); opacity: 0; } 10% { opacity: var(--o); } 90% { opacity: var(--o); } 100% { transform: translateY(-120vh) translateX(var(--drift)) rotate(calc(var(--r) + var(--spin))); opacity: 0; } }
+
+    /* --- HEADER & NAVIGATION --- */
+    .site-header { position: fixed; inset: 1rem 1rem auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: min(var(--max), calc(100vw - 2rem)); margin: 0 auto; padding: 0.7rem; border: 1px solid rgba(255, 255, 255, 0.76); border-radius: 999px; background: rgba(255, 255, 255, 0.52); box-shadow: 0 16px 50px rgba(82, 67, 45, 0.09); backdrop-filter: blur(22px) saturate(155%); }
+    .brand { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; color: var(--ink); font-family: "Sora", sans-serif; font-weight: 700; background: rgba(255, 255, 255, 0.58); }
+    .nav { display: flex; align-items: center; gap: 0.25rem; flex: 1 1 auto; justify-content: flex-end; }
+    .nav a { min-height: 2.5rem; padding: 0.72rem 0.95rem; border-radius: 999px; color: rgba(43, 41, 38, 0.72); font-size: 0.9rem; font-weight: 650; transition: all 220ms ease; }
+    .nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.72); transform: translateY(-1px); }
+
+    .section { position: relative; width: 100%; padding: clamp(5.5rem, 9vw, 8rem) clamp(1.1rem, 4vw, 3rem); }
+    
+    /* --- HERO --- */
+    .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 25rem); align-items: center; gap: clamp(2rem, 6vw, 5rem); max-width: var(--max); margin: 0 auto; padding-top: clamp(7rem, 12vw, 9rem); isolation: isolate; perspective: 1200px; }
+    .hero-content { max-width: 760px; transform-style: preserve-3d; }
+    .eyebrow { margin: 0 0 0.9rem; color: var(--champagne-deep); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; font-family: "Sora", sans-serif; letter-spacing: 0; }
+    h1 { max-width: 880px; font-size: clamp(3.35rem, 7vw, 6.1rem); line-height: 1; font-weight: 800; text-wrap: balance; }
+    .hero h2 { margin-top: clamp(0.9rem, 1.8vw, 1.35rem); color: var(--champagne-deep); font-size: clamp(1.45rem, 3vw, 2.35rem); font-weight: 700; }
+    .hero-copy { max-width: 720px; margin: clamp(1.2rem, 2vw, 1.6rem) 0 0; color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 1.85; }
+
+    .glass-card { position: relative; border: 1px solid rgba(255, 255, 255, 0.72); border-radius: var(--radius); background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42)), linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(232, 216, 184, 0.1)); box-shadow: var(--shadow); backdrop-filter: blur(26px) saturate(160%); transform-style: preserve-3d; }
+    .tilt-card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 180ms ease, box-shadow 220ms ease; }
+    .tilt-card:hover { box-shadow: 0 34px 92px rgba(82, 67, 45, 0.19); }
+    .hero-card { align-self: center; min-height: 25rem; padding: 2rem; display: grid; align-content: space-between; overflow: hidden; animation: floatCard 6s ease-in-out infinite; }
+    .hero-card p { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.75; }
+    .hero-card .card-kicker { color: var(--ink); font-family: "Sora", sans-serif; font-size: 1.35rem; font-weight: 700; }
+    
+    .petal-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .petal { position: absolute; top: -12vh; left: var(--x); width: var(--s); height: calc(var(--s) * 1.45); border-radius: 88% 12% 78% 22%; background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.34) 42%, transparent 62%), linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(244, 231, 229, 0.74)); opacity: var(--o); transform: translate3d(0, 0, 0) rotate(var(--r)); animation: petalFall var(--d) linear infinite; animation-delay: var(--delay); }
+
+    .section-heading { max-width: 720px; margin: 0 auto clamp(2rem, 5vw, 4rem); text-align: center; }
+    .section-heading h2, .final-card h2 { font-size: clamp(2.2rem, 5vw, 4.55rem); line-height: 1.02; font-weight: 800; text-wrap: balance; }
+    .section-heading p:not(.eyebrow), .final-card p { margin: 1rem auto 0; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.8; }
+
+    /* --- VAULT GRID --- */
+    .vault-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.35rem); perspective: 1600px; }
+    .vault-card { position: relative; display: grid; align-content: space-between; justify-items: start; min-height: 22rem; border: 1px solid rgba(255, 255, 255, 0.72); padding: 1.35rem; text-align: left; overflow: hidden; cursor: pointer; }
+    .vault-index, .vault-status { position: relative; z-index: 1; color: var(--champagne-deep); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .vault-title { position: relative; z-index: 1; display: block; margin-top: 1.6rem; font-family: "Sora", sans-serif; font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 800; line-height: 1.22; }
+    .vault-content { position: relative; z-index: 1; display: block; margin-top: 1.2rem; color: var(--muted); line-height: 1.7; opacity: 0; transform: translateY(1rem) rotateX(8deg); transition: all 700ms ease; }
+    .vault-card.is-unlocked .vault-content { opacity: 1; transform: translateY(0) rotateX(0deg); }
+    .vault-card.is-unlocked { animation: vaultOpen 900ms cubic-bezier(0.2, 0.78, 0.18, 1) both; }
+    .vault-lock { position: relative; z-index: 2; width: 4rem; height: 4rem; display: block; border-radius: 50%; background: rgba(255, 255, 255, 0.62); box-shadow: inset 0 0 0 1px rgba(184, 155, 99, 0.16), 0 18px 30px rgba(82, 67, 45, 0.1); }
+    .vault-lock i, .vault-lock b { position: absolute; display: block; left: 50%; transform: translateX(-50%); transition: all 700ms ease; }
+    .vault-lock i { top: 0.95rem; width: 1.35rem; height: 1.15rem; border: 0.18rem solid var(--champagne-deep); border-bottom: 0; border-radius: 1rem 1rem 0 0; }
+    .vault-lock b { top: 1.92rem; width: 1.85rem; height: 1.35rem; border-radius: 0.25rem; background: linear-gradient(145deg, #d7bb7f, #aa884a); }
+    .vault-card.is-unlocked .vault-lock i { opacity: 0; transform: translate(-130%, -0.7rem) rotate(-32deg); }
+    .vault-card.is-unlocked .vault-lock b { opacity: 0; transform: translate(30%, 0.7rem) rotate(24deg); }
+
+    /* --- TIMELINE --- */
+    .timeline { position: relative; max-width: 920px; margin: 0 auto; display: grid; gap: 1.2rem; }
+    .timeline::before, .timeline-progress { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%); }
+    .timeline::before { background: rgba(184, 155, 99, 0.16); }
+    .timeline-progress { height: var(--timeline-fill, 0%); bottom: auto; background: linear-gradient(to bottom, transparent, var(--champagne-deep), transparent); box-shadow: 0 0 28px rgba(184, 155, 99, 0.42); }
+    .timeline-item { position: relative; width: calc(50% - 2.2rem); padding: 1.35rem; }
+    .timeline-item:nth-child(odd) { justify-self: end; }
+    .timeline-item:nth-child(even) { justify-self: start; }
+    .timeline-dot { position: absolute; top: 1.65rem; width: 0.92rem; height: 0.92rem; border: 2px solid var(--ivory); border-radius: 50%; background: var(--champagne-deep); box-shadow: 0 0 0 0.5rem rgba(184, 155, 99, 0.12); }
+    .timeline-item:nth-child(odd) .timeline-dot { left: -2.7rem; }
+    .timeline-item:nth-child(even) .timeline-dot { right: -2.7rem; }
+    .timeline-item p { margin: 0 0 0.7rem; color: var(--champagne-deep); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; }
+
+    /* --- GARDEN & BIG FLOWERS --- */
+    .garden { max-width: 1050px; min-height: 30rem; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(8rem, 1fr)); align-items: end; gap: clamp(1rem, 2vw, 1.6rem); padding: clamp(1rem, 3vw, 2rem); border: 1px solid rgba(255, 255, 255, 0.62); border-radius: var(--radius); background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--soft-shadow); backdrop-filter: blur(16px); }
+    .flower { position: relative; display: grid; justify-items: center; align-content: end; min-height: 25rem; border: 0; background: transparent; cursor: pointer; --lift: 0rem; transition: translate 300ms ease; }
+    .flower:nth-child(2), .flower:nth-child(4) { --lift: -2rem; transform: translateY(var(--lift)); }
+    .flower:nth-child(3) { --lift: -4rem; transform: translateY(var(--lift)); }
+    .flower:hover { transform: translateY(calc(var(--lift) - 0.8rem)); }
+    
+    .flower-head { position: relative; width: 11rem; aspect-ratio: 1; z-index: 2; filter: drop-shadow(0 18px 24px rgba(82, 67, 45, 0.16)); transform: scale(0.9) rotate(-3deg); transition: transform 640ms cubic-bezier(0.2, 0.78, 0.18, 1); }
+    .flower.bloomed .flower-head { transform: scale(1.35) rotate(0deg); }
+    .flower-head i { position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 5.5rem; border-radius: 50% 50% 44% 44%; background: linear-gradient(180deg, #fff, #f2eadf); box-shadow: inset 0 -12px 18px rgba(232, 216, 184, 0.17); transform-origin: 50% 88%; transition: transform 640ms ease; }
+    .flower-head i:nth-child(1) { transform: translate(-50%, -82%) rotate(0deg) scale(0.88); }
+    .flower-head i:nth-child(2) { transform: translate(-50%, -82%) rotate(72deg) scale(0.88); }
+    .flower-head i:nth-child(3) { transform: translate(-50%, -82%) rotate(144deg) scale(0.88); }
+    .flower-head i:nth-child(4) { transform: translate(-50%, -82%) rotate(216deg) scale(0.88); }
+    .flower-head i:nth-child(5) { transform: translate(-50%, -82%) rotate(288deg) scale(0.88); }
+    .flower.bloomed .flower-head i:nth-child(1) { transform: translate(-50%, -91%) rotate(0deg) scale(1); }
+    .flower.bloomed .flower-head i:nth-child(2) { transform: translate(-50%, -91%) rotate(72deg) scale(1); }
+    .flower.bloomed .flower-head i:nth-child(3) { transform: translate(-50%, -91%) rotate(144deg) scale(1); }
+    .flower.bloomed .flower-head i:nth-child(4) { transform: translate(-50%, -91%) rotate(216deg) scale(1); }
+    .flower.bloomed .flower-head i:nth-child(5) { transform: translate(-50%, -91%) rotate(288deg) scale(1); }
+    .flower-head b { position: absolute; left: 50%; top: 50%; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: radial-gradient(circle, #fff3d4, #b99759); transform: translate(-50%, -50%); z-index: 5; }
+    .stem { position: relative; width: 3px; height: 14rem; margin-top: -1.5rem; background: linear-gradient(#c9c0a2, rgba(117, 111, 102, 0.18)); transform-origin: bottom; }
+
+    /* FLOWER MESSAGE TOOLTIP */
+    .flower-message {
+      position: absolute; top: 100%; left: 50%; margin-top: 1.5rem; width: min(260px, calc(100vw - 2rem));
+      padding: 1.25rem; border: 1px solid rgba(255, 255, 255, 0.9); border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.92); box-shadow: 0 16px 40px rgba(82, 67, 45, 0.12); color: var(--ink);
+      font-size: 0.95rem; font-weight: 500; line-height: 1.6; text-align: center; opacity: 0; visibility: hidden;
+      transform: translate(-50%, 20px); transition: all 600ms cubic-bezier(0.2, 0.8, 0.2, 1); backdrop-filter: blur(12px); z-index: 10;
+    }
+    .flower.show-message .flower-message { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    /* CURTAIN OVERLAY */
+    .flower-reveal-overlay { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: rgba(255, 253, 248, 0.98); opacity: 0; visibility: hidden; pointer-events: none; overflow: hidden; transition: opacity 400ms ease, visibility 400ms ease; }
+    .flower-reveal-overlay.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+    .petal-curtain { position: absolute; top: 0; bottom: 0; width: 50.5vw; z-index: 5; background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(244, 231, 229, 0.95)); box-shadow: 0 0 80px rgba(82, 67, 45, 0.16); transition: transform 1.5s cubic-bezier(0.25, 1, 0.3, 1); }
+    .petal-curtain-left { left: 0; transform-origin: left center; }
+    .petal-curtain-right { right: 0; transform-origin: right center; }
+    .flower-reveal-overlay.curtains-open .petal-curtain-left { transform: scaleX(0); }
+    .flower-reveal-overlay.curtains-open .petal-curtain-right { transform: scaleX(0); }
+    .cinematic-petal { position: absolute; z-index: 6; top: -14vh; left: var(--x); width: var(--s); height: calc(var(--s) * 1.42); border-radius: 88% 12% 78% 22%; background: linear-gradient(145deg, #fff, rgba(244, 231, 229, 0.88)); opacity: calc(0.55 + (var(--z) * 0.22)); transform: translateZ(calc(var(--z) * 30px)) rotate(var(--r)); animation: flowerFlood var(--d) cubic-bezier(0.12, 0.66, 0.16, 1) var(--delay) both; }
+    .flower-note-stage { position: relative; z-index: 10; width: min(50rem, calc(100vw - 2rem)); padding: 2rem; color: var(--ink); font-family: "Sora", sans-serif; font-size: clamp(1.4rem, 3.5vw, 2.6rem); font-weight: 600; line-height: 1.5; text-align: center; opacity: 0; transform: translateY(4rem) scale(0.95); transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .flower-reveal-overlay.curtains-open .flower-note-stage { opacity: 1; transform: translateY(0) scale(1); transition-delay: 600ms; }
+
+    /* --- WALL & FINAL MESSAGE --- */
+    .appreciation-wall { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.4rem); }
+    .quality-card { min-height: 12rem; display: grid; place-items: center; padding: 1rem; overflow: hidden; }
+    .quality-card span { position: relative; z-index: 1; color: var(--ink); font-family: "Sora", sans-serif; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 800; }
+    .final-section { min-height: 82svh; display: grid; place-items: center; }
+    .final-card { width: min(860px, 100%); padding: clamp(2rem, 6vw, 4.2rem); text-align: center; }
+    .glowing-divider { width: min(22rem, 78%); height: 1px; margin: clamp(1.4rem, 3vw, 2rem) auto; background: linear-gradient(90deg, transparent, var(--champagne-deep), transparent); box-shadow: 0 0 28px rgba(184, 155, 99, 0.64); }
+    .reveal { --reveal-y: 26px; opacity: 0; transform: translateY(var(--reveal-y)); transition: opacity 800ms ease, transform 800ms ease; }
+    .reveal.is-visible { --reveal-y: 0px; opacity: 1; }
+
+    /* --- GAME OVERLAY SHELL --- */
+    #app-game-view { display: none; min-height: 100svh; padding: clamp(1rem, 3vw, 2rem); }
+    .game-panel { position: relative; width: min(1180px, 100%); margin: 0 auto; min-height: min(880px, calc(100svh - 2rem)); padding: clamp(1.2rem, 3vw, 2rem); overflow: hidden; }
+    .game-heading { max-width: 780px; margin: 0 auto 1.5rem; text-align: center; }
+    .game-heading h1 { font-size: clamp(2.45rem, 6vw, 5.2rem); }
+    .game-back { position: absolute; left: 1.5rem; top: 1.5rem; width: 3rem; height: 3rem; border: 1px solid rgba(184, 155, 99, 0.3); border-radius: 50%; background: rgba(255, 255, 255, 0.8); cursor: pointer; transition: all 0.2s; }
+    .game-back:hover { background: #fff; transform: scale(1.05); }
+    .game-back::before { content: ""; position: absolute; left: 50%; top: 50%; width: 0.6rem; height: 0.6rem; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: translate(-35%, -50%) rotate(-135deg); }
+    .game-status { max-width: 860px; margin: 0 auto 2rem; display: flex; justify-content: space-between; color: var(--muted); font-weight: 750; font-size: 1.1rem; }
+
+    /* GAME 1 */
+    .shreya-board { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; perspective: 1400px; }
+    .identity-card { min-height: 8rem; border: 1px solid rgba(255, 255, 255, 0.72); border-radius: var(--radius); color: var(--ink); font-family: "Sora", sans-serif; font-size: 1.35rem; font-weight: 800; background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42)); box-shadow: var(--soft-shadow); cursor: pointer; transition: transform 280ms ease; }
+    .identity-card:hover { transform: translateY(-4px); }
+    .identity-card.is-correct { color: #4d3712; background: rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 1px var(--champagne-deep), 0 0 50px rgba(184, 155, 99, 0.5); }
+    .identity-card.is-wrong { opacity: 0.4; pointer-events: none; }
+
+    /* GAME 2 */
+    .sequence-board { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 400px; margin: 0 auto; }
+    .seq-node { width: 8rem; height: 8rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: all 300ms ease; }
+    .seq-node.active, .seq-node.pulse { background: var(--champagne-deep); transform: scale(1.08); box-shadow: 0 0 40px rgba(184, 155, 99, 0.6); }
+    .seq-node.success { background: #e8d8b8; } .seq-node.error { background: red; opacity: 0.6; }
+
+    /* GAME 3 */
+    .timing-game { max-width: 600px; margin: 0 auto; text-align: center; }
+    .timing-track { width: 100%; height: 3.5rem; border-radius: 999px; background: rgba(255, 255, 255, 0.5); border: 2px solid rgba(255, 255, 255, 0.9); position: relative; margin-bottom: 3rem; overflow: hidden; }
+    .timing-target { position: absolute; left: 40%; width: 20%; height: 100%; background: rgba(184, 155, 99, 0.4); border-left: 2px dashed var(--ink); border-right: 2px dashed var(--ink); }
+    .timing-cursor { position: absolute; top: -10%; left: 0%; width: 1rem; height: 120%; background: var(--ink); border-radius: 4px; transform: translateX(-50%); }
+    .timing-cursor.success-flash { background: #b89b63; box-shadow: 0 0 20px #b89b63; }
+    .timing-cursor.error-flash { background: red; box-shadow: 0 0 20px red; }
+    .key-button { padding: 1rem 2rem; border-radius: 999px; border: 1px solid var(--champagne-deep); background: white; font-weight: bold; cursor: pointer; }
+
+    /* GAME 4 */
+    .focus-arena { max-width: 700px; height: 450px; margin: 0 auto; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: var(--radius); background: rgba(255, 255, 255, 0.2); position: relative; overflow: hidden; }
+    .focus-target { position: absolute; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--champagne-deep)); border: none; cursor: pointer; transition: top 200ms ease, left 200ms ease; }
+    .focus-target.captured { display: none; }
+
+    /* GAME 5 */
+    .logic-board { display: flex; gap: 2rem; justify-content: center; margin-bottom: 3rem; }
+    .dial-group { display: flex; flex-direction: column; align-items: center; gap: 1rem; background: rgba(255, 255, 255, 0.6); padding: 1.5rem; border-radius: var(--radius); }
+    .dial-btn { font-size: 2rem; color: var(--champagne-deep); background: none; border: none; cursor: pointer; transition: transform 0.2s; }
+    .dial-btn:hover { transform: scale(1.3); }
+    .dial-val { font-size: 3.5rem; font-family: "Sora", sans-serif; font-weight: 800; }
+    .dial-hint { font-size: 1rem; font-weight: bold; color: var(--muted); text-transform: uppercase; }
+
+    .success-state { position: absolute; inset: 0; z-index: 20; background: rgba(255,255,255,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+    .success-state.is-visible { opacity: 1; pointer-events: auto; }
+    .success-ring { width: 6rem; height: 6rem; margin-bottom: 2rem; border-radius: 50%; border: 2px solid var(--champagne-deep); animation: successRing 1.6s ease infinite; }
+
+    @keyframes glowDrift { from { transform: translate3d(-2rem, -1rem, 0) scale(1); } to { transform: translate3d(2rem, 2rem, 0) scale(1.08); } }
+    @keyframes floatCard { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8rem; } }
+    @keyframes petalFall { 0% { transform: translate3d(0, -12vh, 0) rotate(var(--r)); } 100% { transform: translate3d(calc(var(--drift) * -0.35), 112vh, 0) rotate(calc(var(--r) + 360deg)); } }
+    @keyframes flowerFlood { 0% { opacity: 0; transform: translate3d(0, -18vh, 0) rotate(var(--r)) scale(0.5); } 18% { opacity: 1; } 100% { opacity: 1; transform: translate3d(calc(var(--end-x) - var(--x)), 112vh, calc(var(--z) * 52px)) rotate(calc(var(--r) + 560deg)) scale(var(--z)); } }
+    @keyframes vaultOpen { 45% { transform: perspective(1000px) rotateY(-14deg) scale(1.02); } }
+    @keyframes successRing { 50% { transform: scale(1.1); box-shadow: 0 0 40px var(--champagne-deep); } }
+
+    /* =========================================
+       PERFECT MOBILE AND TABLET RESPONSIVENESS
+       ========================================= */
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 2.2rem; }
+      .hero-card { min-height: 18rem; width: min(100%, 34rem); margin: 0 auto; }
+      .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .garden { grid-template-columns: repeat(3, minmax(9rem, 1fr)); }
+      .appreciation-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shreya-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      /* Header & Scrollable Nav */
+      .site-header { align-items: stretch; border-radius: var(--radius); }
+      .nav { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav a { white-space: nowrap; }
+
+      /* Hero */
+      .hero { min-height: auto; padding-top: 8.2rem; }
+      h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+
+      /* Vault & Wall grids to 1 column */
+      .vault-grid, .appreciation-wall { grid-template-columns: 1fr; }
+      .quality-card { --base-y: 0px !important; min-height: 9rem; }
+
+      /* Timeline single column format */
+      .timeline { gap: 1.5rem; }
+      .timeline::before, .timeline-progress { left: 0.8rem; }
+      .timeline-item, .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { 
+        width: calc(100% - 2.5rem); 
+        justify-self: end; 
+        padding: 1.2rem;
+      }
+      .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { 
+        left: -2.3rem; 
+        right: auto; 
+      }
+      .timeline-item p { margin-bottom: 0.4rem; }
+
+      /* Garden single column & spacing */
+      .garden { 
+        grid-template-columns: 1fr; 
+        gap: 2.5rem; 
+        /* Extra padding at bottom so tooltip doesn't get cut off */
+        padding-bottom: 8rem; 
+      }
+      .flower, .flower:nth-child(2), .flower:nth-child(3), .flower:nth-child(4) { 
+        --lift: 0rem !important; 
+        min-height: 20rem; 
+        transform: translateY(0) !important; 
+      }
+
+      /* Game specific mobile fixes */
+      .game-status { flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
+      .shreya-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .logic-board { flex-direction: column; gap: 1.5rem; }
+      .timing-track { height: 4rem; }
+      .focus-arena { height: 350px; }
+
+      /* Side foliage fade and thinner width */
+      .side-foliage { width: 12vw; min-width: 40px; opacity: 0.5; }
+    }
+
+    @media (max-width: 520px) {
+      .site-header { inset: 0.65rem 0.65rem auto; padding: 0.55rem; }
+      .brand { min-height: 2.35rem; padding: 0 0.75rem; }
+      .nav a { min-height: 2.35rem; padding: 0.65rem 0.72rem; font-size: 0.82rem; }
+      .section { padding-left: 0.95rem; padding-right: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+    <span class="glow glow-three"></span>
+  </div>
+
+  <div class="side-foliage left-foliage" aria-hidden="true"></div>
+  <div class="side-foliage right-foliage" aria-hidden="true"></div>
+
+  <div id="app-home-view">
+    <header class="site-header">
+      <a class="brand" href="#hero">Shreya</a>
+      <nav class="nav">
+        <a href="#vault">Vault</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#garden">Garden</a>
+        <a href="#message">Message</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section" id="hero">
+        <div class="petal-field hero-petals" aria-hidden="true"></div>
+        <div class="hero-content reveal">
+          <p class="eyebrow">Best Friend Day</p>
+          <h1>Happy Best Friend Day</h1>
+          <h2>To Shreya</h2>
+          <p class="hero-copy">Some friendships become part of who we are. Thank you for the conversations, memories, support, and countless moments that made life brighter. This little space is dedicated to celebrating a friendship that truly matters.</p>
+        </div>
+        <aside class="hero-card glass-card tilt-card reveal">
+          <p class="card-kicker">A quiet celebration</p>
+          <p>For the friend who made ordinary days feel warmer, lighter, and worth remembering.</p>
+        </aside>
+      </section>
+
+      <section class="section vault-section" id="vault">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Private Archive</p>
+          <h2>The Vault</h2>
+          <p>Five sealed entries. Each one unlocks only after proving you can identify the real Shreya under pressure.</p>
+        </div>
+        <div class="vault-grid">
+          <button class="vault-card glass-card tilt-card reveal" data-vault-card data-vault-id="arrival">
+            <span class="vault-lock"><i></i><b></b></span>
+            <span class="vault-index">Entry 01</span>
+            <span class="vault-title">Time Philosophy</span>
+            <span class="vault-status">Locked</span>
+            <span class="vault-content">The confidence with which you say "just one minute" deserves its own TED Talk, preferably scheduled for whenever that minute actually ends.</span>
+          </button>
+          <button class="vault-card glass-card tilt-card reveal" data-vault-card data-vault-id="story">
+            <span class="vault-lock"><i></i><b></b></span>
+            <span class="vault-index">Entry 02</span>
+            <span class="vault-title">Narrative Design</span>
+            <span class="vault-status">Locked</span>
+            <span class="vault-content">Your ability to start a story from the middle and somehow still reach the beginning is genuinely impressive architecture.</span>
+          </button>
+          <button class="vault-card glass-card tilt-card reveal" data-vault-card data-vault-id="decisions">
+            <span class="vault-lock"><i></i><b></b></span>
+            <span class="vault-index">Entry 03</span>
+            <span class="vault-title">Decision Board</span>
+            <span class="vault-status">Locked</span>
+            <span class="vault-content">You review simple choices with the seriousness of a board meeting, then choose the option you emotionally approved fifteen minutes earlier.</span>
+          </button>
+          <button class="vault-card glass-card tilt-card reveal" data-vault-card data-vault-id="focus">
+            <span class="vault-lock"><i></i><b></b></span>
+            <span class="vault-index">Entry 04</span>
+            <span class="vault-title">Focus Mode</span>
+            <span class="vault-status">Locked</span>
+            <span class="vault-content">You can remember one oddly specific detail from months ago, then forget why you opened the same app seven seconds ago. Range.</span>
+          </button>
+          <button class="vault-card glass-card tilt-card reveal" data-vault-card data-vault-id="logic">
+            <span class="vault-lock"><i></i><b></b></span>
+            <span class="vault-index">Entry 05</span>
+            <span class="vault-title">Final Argument</span>
+            <span class="vault-status">Locked</span>
+            <span class="vault-content">Your logic in an argument occasionally takes the scenic route, but it arrives with such composure that everyone briefly considers the detour valid.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section timeline-section" id="timeline">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Friendship Timeline</p>
+          <h2>Milestones in soft light</h2>
+          <p>A simple path through the moments that shaped something meaningful.</p>
+        </div>
+        <div class="timeline">
+          <span class="timeline-progress"></span>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><p>Chapter 01</p><h3>First Meeting</h3><span>The beginning of a connection that slowly found its own rhythm.</span></article>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><p>Chapter 02</p><h3>Becoming Friends</h3><span>Trust grew through familiar conversations and the ease of being understood.</span></article>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><p>Chapter 03</p><h3>Endless Conversations</h3><span>Long talks, small updates, and the comfort of knowing someone is there.</span></article>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><p>Chapter 04</p><h3>Shared Memories</h3><span>Moments became markers, and ordinary days turned into stories worth saving.</span></article>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><p>Chapter 05</p><h3>Best Friend Day</h3><span>A bright pause to appreciate the impact of a friendship that truly matters.</span></article>
+        </div>
+      </section>
+
+      <section class="section garden-section" id="garden">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Secret Garden</p>
+          <h2>Let the flowers open</h2>
+          <p>Each bloom reveals a beautiful note, beautifully hidden beneath the petals.</p>
+        </div>
+        <div class="garden">
+          <button class="flower reveal" data-message="Your presence has a beautiful way of making even the most chaotic days feel grounded and safe.">
+            <span class="flower-head"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+            <span class="stem"></span>
+            <span class="flower-message"></span>
+          </button>
+          <button class="flower reveal" data-message="I admire how you navigate life with such quiet strength, effortless grace, and that signature smile.">
+            <span class="flower-head"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+            <span class="stem"></span>
+            <span class="flower-message"></span>
+          </button>
+          <button class="flower reveal" data-message="You have this rare, wonderful ability to understand the things I don’t even say out loud.">
+            <span class="flower-head"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+            <span class="stem"></span>
+            <span class="flower-message"></span>
+          </button>
+          <button class="flower reveal" data-message="Here is to the late-night talks, the unspoken understanding, and the comfort of just being ourselves.">
+            <span class="flower-head"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+            <span class="stem"></span>
+            <span class="flower-message"></span>
+          </button>
+          <button class="flower reveal" data-message="Thank you for being exactly who you are a brilliant mind, a trusted confidante, and a truly beautiful soul.">
+            <span class="flower-head"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+            <span class="stem"></span>
+            <span class="flower-message"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section wall-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Appreciation Wall</p>
+          <h2>Qualities that stay</h2>
+        </div>
+        <div class="appreciation-wall">
+          <article class="quality-card glass-card tilt-card reveal"><span>Kind</span></article>
+          <article class="quality-card glass-card tilt-card reveal"><span>Reliable</span></article>
+          <article class="quality-card glass-card tilt-card reveal"><span>Supportive</span></article>
+          <article class="quality-card glass-card tilt-card reveal"><span>Genuine</span></article>
+          <article class="quality-card glass-card tilt-card reveal"><span>Inspiring</span></article>
+        </div>
+      </section>
+
+      <section class="section final-section" id="message">
+        <div class="final-card glass-card reveal">
+          <p class="eyebrow">Final Message</p>
+          <h2>Thank You, Shreya</h2>
+          <div class="glowing-divider"></div>
+          <p>Friendships are often measured through moments, but some are remembered through their impact. Thank you for being part of so many good memories and for making ordinary days feel special. Here's to many more stories ahead.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="flower-reveal-overlay" data-flower-overlay aria-hidden="true">
+      <div class="petal-curtain petal-curtain-left"></div>
+      <div class="petal-curtain petal-curtain-right"></div>
+      <div class="flower-note-stage glass-card" data-flower-note role="status"></div>
+    </div>
+  </div>
+
+
+  <div id="app-game-view">
+    <section class="game-panel glass-card">
+      <button class="game-back" onclick="closeGame()" aria-label="Return to vault"></button>
+      <div class="game-heading">
+        <p class="eyebrow" id="game-eyebrow">Vault Challenge</p>
+        <h1 id="game-title">Authentication</h1>
+        <p id="game-desc">Initializing security protocols...</p>
+      </div>
+
+      <div class="game-status">
+        <span id="game-attempts">Awaiting input</span>
+        <span id="game-message">System ready.</span>
+      </div>
+
+      <div id="game-stage" class="game-stage"></div>
+
+      <div class="success-state glass-card" data-success-state aria-hidden="true">
+        <div class="success-ring"></div>
+        <p class="eyebrow">Authentication Complete</p>
+        <h2>Vault Access Granted</h2>
+        <p>The entry has been unlocked. Returning to the vault.</p>
+      </div>
+    </section>
+  </div>
+
+
+  <script>
+    const vaultStoragePrefix = "shreyaVaultUnlocked:";
+    const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+
+    // --- UTILITIES & AMBIENT EFFECTS --- //
+    function createPetals() {
+      document.querySelectorAll(".petal-field").forEach((field) => {
+        for (let i = 0; i < 12; i++) {
+          const petal = document.createElement("span");
+          petal.className = "petal";
+          petal.style.setProperty("--x", `${Math.random() * 100}%`);
+          petal.style.setProperty("--s", `${8 + Math.random() * 18}px`);
+          petal.style.setProperty("--d", `${10 + Math.random() * 12}s`);
+          petal.style.setProperty("--delay", `${-Math.random() * 12}s`);
+          petal.style.setProperty("--drift", `${(Math.random() * 160 - 80)}px`);
+          petal.style.setProperty("--r", `${Math.random() * 360}deg`);
+          petal.style.setProperty("--o", `${0.3 + Math.random() * 0.4}`);
+          field.appendChild(petal);
+        }
+      });
+    }
+
+    // This generates the rising foliage on the left and right sides
+    function createRisingFoliage() {
+      const sides = [
+        document.querySelector(".left-foliage"),
+        document.querySelector(".right-foliage")
+      ];
+
+      sides.forEach((container) => {
+        if (!container) return;
+        
+        // 15 elements floating up per side
+        for (let i = 0; i < 15; i++) {
+          const el = document.createElement("span");
+          const isFlower = Math.random() > 0.6; // 40% chance to be a soft flower
+          el.className = `rising-element ${isFlower ? "rising-flower" : "rising-leaf"}`;
+          
+          const size = isFlower ? (14 + Math.random() * 16) : (20 + Math.random() * 25);
+          
+          el.style.setProperty("--s", `${size}px`);
+          // Randomize horizontal starting point within the side container
+          el.style.setProperty("--x", `${Math.random() * 80 + 10}%`); 
+          el.style.setProperty("--d", `${14 + Math.random() * 20}s`); // Slow, relaxing rise
+          el.style.setProperty("--delay", `${-Math.random() * 30}s`); // Stagger start times
+          el.style.setProperty("--drift", `${Math.random() * 100 - 50}px`); // Gentle horizontal sway
+          el.style.setProperty("--r", `${Math.random() * 360}deg`); // Start rotation
+          el.style.setProperty("--spin", `${Math.random() * 360 - 180}deg`); // Total rotation
+          el.style.setProperty("--o", `${0.25 + Math.random() * 0.4}`); // Soft opacity
+          
+          container.appendChild(el);
+        }
+      });
+    }
+
+    function setupReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll(".reveal").forEach((el, i) => {
+        el.style.transitionDelay = `${(i % 3) * 100}ms`;
+        observer.observe(el);
+      });
+    }
+
+    function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
+    function isVaultUnlocked(id) { return localStorage.getItem(vaultStoragePrefix + id) === "true"; }
+    function setVaultUnlocked(id) { localStorage.setItem(vaultStoragePrefix + id, "true"); }
+
+    // --- NAVIGATION (SPA ROUTING) --- //
+    function openGame(vaultId) {
+      document.getElementById("app-home-view").style.display = "none";
+      document.getElementById("app-game-view").style.display = "block";
+      window.scrollTo(0, 0);
+      setupGameRouting(vaultId);
+    }
+
+    function closeGame() {
+      document.getElementById("app-home-view").style.display = "block";
+      document.getElementById("app-game-view").style.display = "none";
+      refreshCards();
+      window.location.hash = "vault";
+    }
+
+    // --- VAULT HOME --- //
+    function refreshCards() {
+      document.querySelectorAll("[data-vault-card]").forEach(card => {
+        const id = card.dataset.vaultId;
+        if (isVaultUnlocked(id)) {
+          card.classList.add("is-unlocked");
+          card.querySelector(".vault-status").textContent = "Unlocked";
+        }
+      });
+    }
+
+    function setupVault() {
+      refreshCards();
+      document.querySelectorAll("[data-vault-card]").forEach(card => {
+        card.addEventListener("click", () => openGame(card.dataset.vaultId));
+      });
+    }
+
+    // --- FLOWER ANIMATION --- //
+    function setupFlowers() {
+      const overlay = document.querySelector("[data-flower-overlay]");
+      const noteStage = document.querySelector("[data-flower-note]");
+
+      document.querySelectorAll(".flower").forEach((flower) => {
+        const tooltip = flower.querySelector(".flower-message");
+        if (tooltip) tooltip.textContent = flower.dataset.message;
+
+        flower.addEventListener("click", () => {
+          if (!overlay || overlay.classList.contains("is-active")) return;
+          flower.classList.add("bloomed");
+          noteStage.textContent = flower.dataset.message;
+          launchFlowerCurtain(overlay, flower);
+        });
+      });
+    }
+
+    function launchFlowerCurtain(overlay, activeFlower) {
+      const fragment = document.createDocumentFragment();
+      
+      overlay.querySelectorAll(".cinematic-petal").forEach(p => p.remove());
+      overlay.classList.remove("curtains-open");
+      overlay.classList.add("is-active");
+
+      for (let i = 0; i < 60; i++) {
+        const petal = document.createElement("span");
+        petal.className = "cinematic-petal";
+        petal.style.setProperty("--x", `${Math.random() * 100}vw`);
+        petal.style.setProperty("--end-x", `${Math.random() * 100}vw`);
+        petal.style.setProperty("--s", `${20 + Math.random() * 35}px`);
+        petal.style.setProperty("--z", `${0.6 + Math.random() * 1.2}`);
+        petal.style.setProperty("--d", `${2 + Math.random() * 2.5}s`);
+        petal.style.setProperty("--delay", `${Math.random() * 1.5}s`);
+        petal.style.setProperty("--r", `${Math.random() * 360}deg`);
+        fragment.appendChild(petal);
+      }
+      overlay.appendChild(fragment);
+
+      setTimeout(() => overlay.classList.add("curtains-open"), 150);
+      
+      setTimeout(() => {
+        overlay.classList.remove("is-active", "curtains-open");
+        
+        if (activeFlower) activeFlower.classList.add("show-message");
+        
+        setTimeout(() => {
+          overlay.querySelectorAll(".cinematic-petal").forEach(p => p.remove());
+        }, 800);
+      }, 6500); 
+    }
+
+    // --- MODULAR GAME ENGINE --- //
+    const GameEngine = {
+      triggerWin: async (vaultId) => {
+        const state = document.querySelector("[data-success-state]");
+        document.getElementById("game-message").textContent = "Vault Access Granted";
+        setVaultUnlocked(vaultId);
+        
+        state.classList.add("is-visible");
+        await sleep(2200);
+        state.classList.remove("is-visible");
+        closeGame();
+      },
+      triggerLoss: async (vaultId) => {
+        document.getElementById("game-message").textContent = "Security triggered. Resetting...";
+        await sleep(1200);
+        openGame(vaultId);
+      }
+    };
+
+    function initIdentityGame(stage, vaultId) {
+      stage.innerHTML = `<div class="shreya-board"></div>`;
+      const board = stage.querySelector(".shreya-board");
+      const names = shuffle(["Shreya", "Ananya", "Ira", "Kavya", "Mira", "Rhea", "Naina", "Tara", "Diya", "Aisha", "Kiara", "Sana"]);
+      let attempts = 3; let locked = false;
+
+      document.getElementById("game-attempts").textContent = "3 attempts remaining";
+      document.getElementById("game-message").textContent = "Choose the real identity.";
+
+      names.forEach((name) => {
+        const card = document.createElement("button");
+        card.className = "identity-card";
+        card.textContent = name;
+        card.dataset.correct = String(name === "Shreya");
+        board.appendChild(card);
+      });
+
+      board.addEventListener("click", (e) => {
+        const card = e.target.closest(".identity-card");
+        if (!card || locked || card.classList.contains("is-wrong")) return;
+
+        if (card.dataset.correct === "true") {
+          locked = true; card.classList.add("is-correct"); GameEngine.triggerWin(vaultId);
+        } else {
+          attempts--; card.classList.add("is-wrong");
+          document.getElementById("game-attempts").textContent = `${attempts} attempts remaining`;
+          if (attempts === 0) { locked = true; GameEngine.triggerLoss(vaultId); }
+        }
+      });
+    }
+
+    async function initSequenceGame(stage, vaultId) {
+      stage.innerHTML = `<div class="sequence-board"><button class="seq-node" data-id="0"></button><button class="seq-node" data-id="1"></button><button class="seq-node" data-id="2"></button><button class="seq-node" data-id="3"></button></div>`;
+      const nodes = Array.from(stage.querySelectorAll(".seq-node"));
+      const sequence = Array.from({length: 5}, () => Math.floor(Math.random() * 4));
+      let step = 0; let locked = true;
+
+      document.getElementById("game-attempts").textContent = "Memorize the pattern";
+      document.getElementById("game-message").textContent = "Observe carefully...";
+
+      await sleep(1000);
+      for (let i = 0; i < sequence.length; i++) {
+        nodes[sequence[i]].classList.add("active");
+        await sleep(400);
+        nodes[sequence[i]].classList.remove("active");
+        await sleep(200);
+      }
+
+      locked = false;
+      document.getElementById("game-message").textContent = "Repeat the pattern.";
+
+      nodes.forEach(node => {
+        node.addEventListener("click", () => {
+          if (locked) return;
+          const id = parseInt(node.dataset.id);
+          node.classList.add("pulse"); setTimeout(() => node.classList.remove("pulse"), 300);
+
+          if (id === sequence[step]) {
+            step++;
+            if (step === sequence.length) { locked = true; nodes.forEach(n => n.classList.add("success")); GameEngine.triggerWin(vaultId); }
+          } else {
+            locked = true; node.classList.add("error"); GameEngine.triggerLoss(vaultId);
+          }
+        });
+      });
+    }
+
+    function initTimingGame(stage, vaultId) {
+      stage.innerHTML = `<div class="timing-game"><div class="timing-track"><div class="timing-target"></div><div class="timing-cursor"></div></div><button class="key-button" id="lock-btn">Lock In Decision</button></div>`;
+      const cursor = stage.querySelector(".timing-cursor");
+      let pos = 0, dir = 1, locked = false, frame;
+
+      document.getElementById("game-attempts").textContent = `1 successful lock required`;
+      document.getElementById("game-message").textContent = "Lock when the cursor is in the center green zone.";
+
+      function animate() {
+        if (locked) return;
+        pos += 0.8 * dir;
+        if (pos >= 100 || pos <= 0) dir *= -1;
+        cursor.style.left = `${pos}%`;
+        frame = requestAnimationFrame(animate);
+      }
+      animate();
+
+      document.getElementById("lock-btn").addEventListener("click", () => {
+        if (locked) return;
+        locked = true;
+        if (pos >= 40 && pos <= 60) {
+          cursor.classList.add("success-flash"); GameEngine.triggerWin(vaultId);
+        } else {
+          cursor.classList.add("error-flash"); GameEngine.triggerLoss(vaultId);
+        }
+      });
+    }
+
+    function initFocusGame(stage, vaultId) {
+      stage.innerHTML = `<div class="focus-arena"><button class="focus-target"></button></div>`;
+      const target = stage.querySelector(".focus-target");
+      const arena = stage.querySelector(".focus-arena");
+      let clicks = 1, timer;
+
+      document.getElementById("game-attempts").textContent = `Catch the target`;
+      document.getElementById("game-message").textContent = "Distractions move fast.";
+
+      function moveTarget() {
+        target.style.left = `${Math.random() * (arena.clientWidth - target.clientWidth)}px`;
+        target.style.top = `${Math.random() * (arena.clientHeight - target.clientHeight)}px`;
+        clearTimeout(timer); timer = setTimeout(moveTarget, 900); 
+      }
+
+      target.addEventListener("click", () => {
+        clicks--;
+        if (clicks === 0) { clearTimeout(timer); target.classList.add("captured"); GameEngine.triggerWin(vaultId); }
+      });
+      setTimeout(moveTarget, 500);
+    }
+
+    function initLogicGame(stage, vaultId) {
+      stage.innerHTML = `<div class="logic-board"><div class="dial-group"><button class="dial-btn up" data-idx="0">▲</button><span class="dial-val" id="val-0">0</span><button class="dial-btn down" data-idx="0">▼</button><span class="dial-hint" id="hint-0">-</span></div><div class="dial-group"><button class="dial-btn up" data-idx="1">▲</button><span class="dial-val" id="val-1">0</span><button class="dial-btn down" data-idx="1">▼</button><span class="dial-hint" id="hint-1">-</span></div><div class="dial-group"><button class="dial-btn up" data-idx="2">▲</button><span class="dial-val" id="val-2">0</span><button class="dial-btn down" data-idx="2">▼</button><span class="dial-hint" id="hint-2">-</span></div></div><button class="key-button" id="verify-btn">Verify Code</button>`;
+      
+      const code = [Math.floor(Math.random()*10), Math.floor(Math.random()*10), Math.floor(Math.random()*10)];
+      const current = [0, 0, 0]; let attempts = 15; let locked = false;
+
+      document.getElementById("game-attempts").textContent = `${attempts} attempts remaining`;
+      document.getElementById("game-message").textContent = "Crack the 3-digit logic code. Follow the hints.";
+
+      stage.querySelectorAll(".dial-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if(locked) return;
+          const idx = parseInt(btn.dataset.idx);
+          if (btn.classList.contains("up")) current[idx] = current[idx] === 9 ? 0 : current[idx] + 1;
+          if (btn.classList.contains("down")) current[idx] = current[idx] === 0 ? 9 : current[idx] - 1;
+          document.getElementById(`val-${idx}`).textContent = current[idx];
+          document.getElementById(`hint-${idx}`).textContent = "-";
+        });
+      });
+
+      document.getElementById("verify-btn").addEventListener("click", () => {
+        if(locked) return;
+        let correct = 0;
+        current.forEach((val, idx) => {
+          const hint = document.getElementById(`hint-${idx}`);
+          if (val === code[idx]) { hint.textContent = "✓"; hint.style.color = "green"; correct++; }
+          else if (val < code[idx]) hint.textContent = "Higher";
+          else hint.textContent = "Lower";
+        });
+
+        if (correct === 3) { locked = true; GameEngine.triggerWin(vaultId); }
+        else {
+          attempts--; document.getElementById("game-attempts").textContent = `${attempts} attempts remaining`;
+          if (attempts === 0) { locked = true; GameEngine.triggerLoss(vaultId); }
+        }
+      });
+    }
+
+    function setupGameRouting(vaultId) {
+      const stage = document.getElementById("game-stage");
+      const config = {
+        arrival: { title: "Find The Real", desc: "Twelve identities enter. Only one is genuine.", init: initIdentityGame },
+        story: { title: "Memory Sequence", desc: "A true story follows a strict timeline. Memorize the pattern.", init: initSequenceGame },
+        decisions: { title: "Precision Timing", desc: "Good decisions require perfect timing.", init: initTimingGame },
+        focus: { title: "Focus Tracker", desc: "Prove your focus by capturing the moving target.", init: initFocusGame },
+        logic: { title: "Logic Decrypt", desc: "Use the feedback system to deduce the 3-digit combination.", init: initLogicGame }
+      }[vaultId] || config.arrival;
+
+      document.getElementById("game-eyebrow").textContent = `Security Protocol: ${vaultId.toUpperCase()}`;
+      document.getElementById("game-title").textContent = config.title;
+      document.getElementById("game-desc").textContent = config.desc;
+      config.init(stage, vaultId);
+    }
+
+    // --- INITIALIZATION --- //
+    document.addEventListener("DOMContentLoaded", () => {
+      createPetals();
+      createRisingFoliage(); 
+      setupReveal();
+      setupVault();
+      setupFlowers();
+      
+      window.addEventListener("scroll", () => {
+        const tl = document.querySelector(".timeline");
+        if(tl) tl.style.setProperty("--timeline-fill", `${Math.max(0, Math.min((window.innerHeight * 0.78 - tl.getBoundingClientRect().top) / (tl.getBoundingClientRect().height + window.innerHeight * 0.6), 1)) * 100}%`);
+      });
+    });
+  </script>
+</body>
+</html>
